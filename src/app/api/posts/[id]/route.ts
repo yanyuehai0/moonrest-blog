@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
 import { verifyToken } from '@/lib/jwt'
@@ -11,13 +11,14 @@ const updatePostSchema = z.object({
   published: z.boolean().default(false),
 })
 
-async function getAuthUser(request: Request) {
+async function getAuthUser(request: NextRequest) {
   const token = request.cookies.get('token')?.value
   if (!token) return null
   return verifyToken(token)
 }
 
-export async function PUT(request: Request, { params }: { params: { id: string } }) {
+export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
   const user = await getAuthUser(request)
   if (!user) {
     return NextResponse.json({ error: '未登录' }, { status: 401 })
@@ -28,7 +29,7 @@ export async function PUT(request: Request, { params }: { params: { id: string }
     const data = updatePostSchema.parse(body)
 
     const post = await prisma.post.update({
-      where: { id: params.id },
+      where: { id },
       data,
     })
 
@@ -41,14 +42,15 @@ export async function PUT(request: Request, { params }: { params: { id: string }
   }
 }
 
-export async function DELETE(request: Request, { params }: { params: { id: string } }) {
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
   const user = await getAuthUser(request)
   if (!user) {
     return NextResponse.json({ error: '未登录' }, { status: 401 })
   }
 
   try {
-    await prisma.post.delete({ where: { id: params.id } })
+    await prisma.post.delete({ where: { id } })
     return NextResponse.json({ message: '删除成功' })
   } catch (error) {
     return NextResponse.json({ error: '删除文章失败' }, { status: 500 })
