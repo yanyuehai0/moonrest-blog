@@ -51,7 +51,15 @@ export function PortfolioCard({ item }: PortfolioCardProps) {
             </div>
           ) : (
             <div className="w-full h-40 bg-gradient-to-br from-pink-500/20 to-cyan-500/20 rounded-t-lg flex items-center justify-center">
-              <span className="text-4xl">{item.type === 'dev' ? '</>' : '🎨'}</span>
+              {item.type === 'dev' ? (
+                <svg className="w-8 h-8 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              ) : (
+                <svg className="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                </svg>
+              )}
             </div>
           )}
           <CardContent className="p-4">
@@ -75,24 +83,32 @@ export function PortfolioCard({ item }: PortfolioCardProps) {
           ${isFlipped ? 'opacity-100' : 'opacity-0'}`}
           style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
         >
-          <span className="text-5xl mb-4">{item.type === 'dev' ? '</>' : '🎨'}</span>
+          {item.type === 'dev' ? (
+            <svg className="w-12 h-12 mb-4 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+          ) : (
+            <svg className="w-12 h-12 mb-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+            </svg>
+          )}
           <h3 className="text-xl font-bold text-center mb-2" style={{ textShadow: '0 0 10px #ec4899, 0 0 20px #ec4899' }}>{item.title}</h3>
           <p className="text-sm text-cyan-400/70 text-center mb-4">{item.type === 'dev' ? '开发项目' : '设计作品'}</p>
           <div className="flex gap-2">
             {item.demoUrl && (
               <a href={item.demoUrl} target="_blank" rel="noopener noreferrer"
-                 className="px-3 py-1 text-sm bg-pink-500/20 text-pink-400 rounded hover:bg-pink-500/40 transition-colors">
+                 className="px-3 py-1 text-sm bg-pink-500/20 text-pink-400 rounded hover:bg-pink-500/40 transition-colors cursor-pointer">
                 Demo
               </a>
             )}
             {item.repoUrl && (
               <a href={item.repoUrl} target="_blank" rel="noopener noreferrer"
-                 className="px-3 py-1 text-sm bg-cyan-500/20 text-cyan-400 rounded hover:bg-cyan-500/40 transition-colors">
+                 className="px-3 py-1 text-sm bg-cyan-500/20 text-cyan-400 rounded hover:bg-cyan-500/40 transition-colors cursor-pointer">
                 Code
               </a>
             )}
             <Link href={`/portfolio/${item.slug}`}
-                  className="px-3 py-1 text-sm bg-gradient-to-r from-pink-500 to-cyan-500 text-white rounded hover:opacity-90 transition-opacity">
+                  className="px-3 py-1 text-sm bg-gradient-to-r from-pink-500 to-cyan-500 text-white rounded hover:opacity-90 transition-opacity cursor-pointer">
               查看
             </Link>
           </div>

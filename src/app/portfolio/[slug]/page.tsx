@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 
 interface PortfolioDetailPageProps {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export async function generateStaticParams() {
@@ -16,8 +16,9 @@ export async function generateStaticParams() {
 }
 
 export default async function PortfolioDetailPage({ params }: PortfolioDetailPageProps) {
+  const { slug } = await params
   const item = await prisma.portfolioItem.findUnique({
-    where: { slug: params.slug },
+    where: { slug },
   })
 
   if (!item) {

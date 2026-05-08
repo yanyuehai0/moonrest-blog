@@ -14,7 +14,7 @@ export default async function PortfolioPage() {
   }))
 
   return (
-    <div className="min-h-screen bg-background pt-24 pb-16">
+    <div className="min-h-screen pt-24 pb-16">
       <section className="container mx-auto px-4">
         <h1 className="text-5xl font-bold text-center mb-4" style={{ textShadow: '0 0 10px #ec4899, 0 0 20px #ec4899, 0 0 40px #ec4899' }}>PORTFOLIO</h1>
         <p className="text-cyan-400 text-center mb-12" style={{ textShadow: '0 0 10px #06b6d4' }}>作品集 / 创意展示</p>

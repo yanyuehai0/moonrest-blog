@@ -30,8 +30,9 @@ export default async function TagPage({ params }: Props) {
 
   const parsedPortfolio = portfolio.map(p => ({
     ...p,
-    images: JSON.parse(p.images),
-    tags: JSON.parse(p.tags),
+    images: JSON.parse(p.images) as string[],
+    tags: JSON.parse(p.tags) as string[],
+    type: p.type as 'dev' | 'design',
   }))
 
   if (parsedPosts.length === 0 && parsedPortfolio.length === 0) {
