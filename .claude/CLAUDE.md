@@ -56,13 +56,22 @@ When the work is done, briefly state what changed and why. If there are known fo
 
 ## 6. Commit Convention
 
-`feat(scope): description` — imperative mood, ≤50 chars
+格式：`类型(范围): 描述` — 中文，描述 ≤ 50 字
 
-Types: `feat` `fix` `docs` `style` `refactor` `perf` `test` `chore`
+类型：`feat` `fix` `docs` `style` `refactor` `perf` `test` `chore`
 
-Examples:
+修改内容多时可用多行，解释 why：
+
 ```
-feat(api): add portfolio endpoints
-fix(auth): correct token validation
-docs: update README
+feat(api): 添加作品集接口
+
+- 新增 GET/POST /api/portfolio
+- 实现 type/tag/featured 筛选
+- 添加认证中间件保护
 ```
+
+规则：
+- 使用中文
+- 祈使语气（"添加"而非"添加了"）
+- 结尾不加句号
+- why 不明显时写 body
