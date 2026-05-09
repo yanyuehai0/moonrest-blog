@@ -1,24 +1,25 @@
 # Moonrest Blog
 
-一个使用 Next.js 14 构建的个人博客，采用赛博朋克风格深色主题，支持 Markdown 编辑和后台管理。
+一个使用 Next.js 16 构建的个人博客，采用赛博朋克风格深色主题，支持 Markdown 编辑和后台管理。
 
 ## 技术栈
 
-- **框架**: Next.js 14 (App Router)
-- **样式**: Tailwind CSS
-- **数据库**: SQLite (Prisma ORM)
+- **框架**: Next.js 16 (App Router, Turbopack)
+- **样式**: Tailwind CSS 4
+- **数据库**: SQLite (Prisma ORM 7)
 - **认证**: JWT (jose)
-- **Markdown**: react-markdown + react-syntax-highlighter
+- **Markdown**: react-markdown + react-syntax-highlighter + rehype-prism-plus
 - **UI 组件**: Radix UI + 自定义组件
 
 ## 功能特性
 
 - **博客**: 文章列表、Markdown 支持、代码高亮、阅读时间
-- **作品集**: 项目展示，支持分类筛选
+- **作品集**: 项目展示，支持分类/标签筛选
 - **后台管理**: 受保护的创作管理后台
 - **Markdown 编辑器**: 分栏编辑、实时预览、键盘快捷键
 - **深色主题**: 赛博朋克风格，青色/粉色渐变
 - **动效**: 滚动进度条、视差效果、鼠标跟随
+- **API 文档**: Swagger UI 在线预览 (http://localhost:8888/api/docs)
 
 ## 快速开始
 
@@ -92,6 +93,15 @@ src/
 ## 数据库
 
 使用 SQLite + Prisma ORM。数据库文件：`prisma/dev.db`
+
+### 可视化工具
+
+推荐使用 [DB Browser for SQLite](https://sqlitebrowser.org/) 可视化查看和编辑数据。
+
+1. 下载安装：https://sqlitebrowser.org/dl/
+2. 打开软件，点击"打开数据库"
+3. 选择项目中的 `prisma/dev.db` 文件
+4. 即可查看和编辑 User、Post、PortfolioItem 等表数据
 
 ## 可用命令
 
