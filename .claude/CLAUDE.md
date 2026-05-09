@@ -53,3 +53,16 @@ Match every task to one of three levels. **When in doubt, go one level up.**
 ## 5. Closing
 
 When the work is done, briefly state what changed and why. If there are known follow-ups, list them.
+
+## 6. Commit Convention
+
+`feat(scope): description` — imperative mood, ≤50 chars
+
+Types: `feat` `fix` `docs` `style` `refactor` `perf` `test` `chore`
+
+Examples:
+```
+feat(api): add portfolio endpoints
+fix(auth): correct token validation
+docs: update README
+```
