@@ -11,12 +11,6 @@ const createPostSchema = z.object({
   published: z.boolean().default(false),
 })
 
-function calculateReadingTime(content: string): number {
-  const wordsPerMinute = 200
-  const words = content.trim().split(/\s+/).length
-  return Math.max(1, Math.ceil(words / wordsPerMinute))
-}
-
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url)
   const page = parseInt(searchParams.get('page') || '1')
@@ -33,6 +27,7 @@ export async function GET(request: NextRequest) {
           slug: true,
           excerpt: true,
           createdAt: true,
+          tags: true,
         },
         orderBy: { createdAt: 'desc' },
         skip,
@@ -68,10 +63,7 @@ export async function POST(request: NextRequest) {
     const data = createPostSchema.parse(body)
 
     const post = await prisma.post.create({
-      data: {
-        ...data,
-        readingTime: calculateReadingTime(data.content),
-      },
+      data,
     })
 
     return NextResponse.json({
