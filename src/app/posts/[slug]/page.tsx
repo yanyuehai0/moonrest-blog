@@ -1,34 +1,93 @@
+"use client"
+
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { prisma } from '@/lib/prisma'
 import { PostContent } from '@/components/blog/PostContent'
 import { ReadingProgress } from '@/components/blog/ReadingProgress'
 import { RelatedPosts } from '@/components/blog/RelatedPosts'
 import { Button } from '@/components/ui/button'
+import { useEffect, useState } from 'react'
+import { formatRelativeTime } from '@/utils/date'
 
 interface PostPageProps {
   params: Promise<{ slug: string }>
 }
 
-function calculateReadingTime(content: string): number {
-  const wordsPerMinute = 200
-  const words = content.trim().split(/\s+/).length
-  return Math.max(1, Math.ceil(words / wordsPerMinute))
+interface Post {
+  id: string
+  title: string
+  content: string
+  createdAt: string
+  tags: string | null
+  lastReadAt: string | null
 }
 
-export async function generateStaticParams() {
-  const posts = await prisma.post.findMany({
-    where: { published: true },
-    select: { slug: true },
-  })
-  return posts.map((post) => ({ slug: post.slug }))
+interface RelatedPost {
+  id: string
+  title: string
+  slug: string
+  excerpt: string | null
+  createdAt: string
+  tags: string
 }
 
-export default async function PostPage({ params }: PostPageProps) {
-  const { slug } = await params
-  const post = await prisma.post.findUnique({
-    where: { slug, published: true },
-  })
+export default function PostPage({ params }: PostPageProps) {
+  const [lastReadTime, setLastReadTime] = useState<string>('')
+  const [post, setPost] = useState<Post | null>(null)
+  const [relatedPosts, setRelatedPosts] = useState<RelatedPost[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    params.then(async (resolved) => {
+      try {
+        const [postRes, relatedRes] = await Promise.all([
+          fetch(`/api/posts/${resolved.slug}`, { credentials: 'include' }),
+          fetch(`/api/posts`, { credentials: 'include' }),
+        ])
+
+        const postData = await postRes.json()
+        setPost(postData)
+        if (postData.lastReadAt) {
+          setLastReadTime(formatRelativeTime(new Date(postData.lastReadAt)))
+        }
+
+        const allPosts = await relatedRes.json()
+        const postTags = postData.tags ? JSON.parse(postData.tags) : []
+
+        const related = allPosts.posts
+          .filter((p: RelatedPost) => p.id !== postData.id)
+          .map((p: RelatedPost) => ({
+            ...p,
+            tags: p.tags || '',
+          }))
+          .filter((p: RelatedPost & { tags: string[] }) => {
+            const tags = typeof p.tags === 'string' ? JSON.parse(p.tags) : p.tags
+            return tags.some((tag: string) => postTags.includes(tag))
+          })
+          .slice(0, 3)
+
+        setRelatedPosts(related)
+      } catch (error) {
+        console.error('Failed to load post:', error)
+      } finally {
+        setLoading(false)
+      }
+
+      const res = await fetch(`/api/posts/${resolved.slug}`, { method: 'PATCH', credentials: 'include' })
+      const data = await res.json()
+      if (data.lastReadAt) {
+        setLastReadTime(formatRelativeTime(new Date(data.lastReadAt)))
+      }
+    })
+  }, [params])
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-[#0a0a0f] via-[#0f0f1a] to-[#0a0a0f] flex items-center justify-center">
+        <div className="animate-pulse text-cyan-400/50">加载中...</div>
+      </div>
+    )
+  }
 
   if (!post) {
     notFound()
@@ -42,21 +101,6 @@ export default async function PostPage({ params }: PostPageProps) {
   })
 
   const postTags: string[] = post.tags ? JSON.parse(post.tags) : []
-  const readingTime = post.readingTime || calculateReadingTime(post.content)
-
-  // Fetch related posts based on shared tags
-  const allPosts = await prisma.post.findMany({
-    where: { published: true, id: { not: post.id } },
-    select: { id: true, title: true, slug: true, excerpt: true, createdAt: true, tags: true },
-  })
-
-  const relatedPosts = allPosts
-    .map(p => ({
-      ...p,
-      tags: p.tags ? JSON.parse(p.tags) as string[] : [],
-    }))
-    .filter(p => p.tags.some(tag => postTags.includes(tag)))
-    .slice(0, 3)
 
   return (
     <>
@@ -86,13 +130,17 @@ export default async function PostPage({ params }: PostPageProps) {
                   </svg>
                   {formattedDate}
                 </span>
-                <span className="w-px h-4 bg-cyan-400/20" />
-                <span className="flex items-center gap-1">
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  {readingTime} 分钟阅读
-                </span>
+                {lastReadTime && (
+                  <>
+                    <span className="w-px h-4 bg-cyan-400/20" />
+                    <span className="flex items-center gap-1">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      {lastReadTime}
+                    </span>
+                  </>
+                )}
               </div>
               {postTags.length > 0 && (
                 <div className="flex flex-wrap gap-2">

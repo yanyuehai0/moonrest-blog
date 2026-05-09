@@ -1,6 +1,27 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-border: hsl(320 100% 50% / 20%);
+  --color-input: hsl(220 20% 15%);
+  --color-ring: hsl(320 100% 65%);
+  --color-background: hsl(220 20% 5%);
+  --color-foreground: hsl(180 100% 95%);
+  --color-primary: hsl(320 100% 65%);
+  --color-primary-foreground: hsl(220 20% 5%);
+  --color-secondary: hsl(195 100% 50%);
+  --color-secondary-foreground: hsl(220 20% 5%);
+  --color-destructive: hsl(0 80% 55%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-muted: hsl(220 20% 12%);
+  --color-muted-foreground: hsl(195 100% 70%);
+  --color-accent: hsl(320 100% 65%);
+  --color-accent-foreground: hsl(220 20% 5%);
+  --color-card: hsl(220 25% 8%);
+  --color-card-foreground: hsl(180 100% 95%);
+  --radius-lg: 0.5rem;
+  --radius-md: calc(0.5rem - 2px);
+  --radius-sm: calc(0.5rem - 4px);
+}
 
 @layer base {
   :root {
@@ -27,10 +48,11 @@
 
 @layer base {
   * {
-    @apply border-border;
+    border-color: var(--border);
   }
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--background);
+    color: var(--foreground);
   }
 }
 
