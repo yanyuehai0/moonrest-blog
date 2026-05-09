@@ -14,10 +14,11 @@ export function useKeyboardShortcuts(customShortcuts: Shortcut[] = []) {
 
   const defaultShortcuts: Shortcut[] = [
     { key: 'h', action: () => router.push('/'), description: '首页' },
+    { key: 'p', action: () => router.push('/posts'), description: '文章' },
+    { key: 'o', action: () => router.push('/portfolio'), description: '作品集' },
     { key: 'a', action: () => router.push('/about'), description: '关于' },
-    { key: 'p', action: () => router.push('/portfolio'), description: '作品集' },
     { key: 'g', action: () => window.open('https://github.com', '_blank'), description: 'GitHub' },
-    { key: '?', action: () => document.getElementById('shortcuts-dialog')?.click(), description: '快捷键帮助' },
+    { key: '?', action: () => window.dispatchEvent(new CustomEvent('toggle-shortcuts-dialog')), description: '快捷键帮助' },
   ]
 
   const shortcuts = [...defaultShortcuts, ...customShortcuts]

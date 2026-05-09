@@ -16,6 +16,12 @@ export function Header() {
   useKeyboardShortcuts([{ key: '/', action: () => setShowSearch(true), description: '搜索' }])
 
   useEffect(() => {
+    const handleToggleShortcuts = () => setShowShortcuts(prev => !prev)
+    window.addEventListener('toggle-shortcuts-dialog', handleToggleShortcuts)
+    return () => window.removeEventListener('toggle-shortcuts-dialog', handleToggleShortcuts)
+  }, [])
+
+  useEffect(() => {
     let lastScrollY = 0
     let lastScrollTime = Date.now()
 
@@ -179,8 +185,9 @@ export function Header() {
               <nav className="hidden md:flex items-center gap-5">
                 {[
                   { href: '/', label: '首页', color: '#0ff' },
-                  { href: '/portfolio', label: '作品集', color: '#f0f' },
-                  { href: '/about', label: '关于', color: '#0ff' },
+                  { href: '/posts', label: '文章', color: '#f0f' },
+                  { href: '/portfolio', label: '作品集', color: '#0ff' },
+                  { href: '/about', label: '关于', color: '#f0f' },
                 ].map((item) => (
                   <Link
                     key={item.href}

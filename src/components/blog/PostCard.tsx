@@ -158,13 +158,13 @@ export function PostCard({ post }: PostCardProps) {
           />
 
           {/* Left accent line */}
-          <div
+          {/* <div
             className={`absolute top-4 bottom-4 left-0 w-1 transition-all duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`}
             style={{
               background: 'linear-gradient(180deg, #06b6d4, #ec4899)',
               boxShadow: '0 0 10px rgba(6,182,212,0.6)',
             }}
-          />
+          /> */}
         </Card>
       </div>
     </Link>

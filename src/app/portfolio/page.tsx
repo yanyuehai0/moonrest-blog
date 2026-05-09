@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma'
-import { PortfolioCard } from '@/components/portfolio/PortfolioCard'
+import { PortfolioClient } from '@/components/portfolio/PortfolioClient'
 
 export default async function PortfolioPage() {
   const items = await prisma.portfolioItem.findMany({
@@ -10,25 +10,9 @@ export default async function PortfolioPage() {
     ...item,
     images: JSON.parse(item.images),
     tags: JSON.parse(item.tags),
+    techStack: item.techStack ? JSON.parse(item.techStack) : [],
     type: item.type as 'dev' | 'design',
   }))
 
-  return (
-    <div className="min-h-screen pt-24 pb-16">
-      <section className="container mx-auto px-4">
-        <h1 className="text-5xl font-bold text-center mb-4" style={{ textShadow: '0 0 10px #ec4899, 0 0 20px #ec4899, 0 0 40px #ec4899' }}>PORTFOLIO</h1>
-        <p className="text-cyan-400 text-center mb-12" style={{ textShadow: '0 0 10px #06b6d4' }}>作品集 / 创意展示</p>
-
-        {parsedItems.length === 0 ? (
-          <p className="text-center text-cyan-400/50 py-12">暂无作品</p>
-        ) : (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {parsedItems.map(item => (
-              <PortfolioCard key={item.id} item={item} />
-            ))}
-          </div>
-        )}
-      </section>
-    </div>
-  )
+  return <PortfolioClient items={parsedItems} />
 }

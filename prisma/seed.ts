@@ -1,4 +1,5 @@
 import { PrismaClient } from '@prisma/client'
+import bcrypt from 'bcryptjs'
 
 const prisma = new PrismaClient()
 
@@ -6,6 +7,17 @@ async function main() {
   // Clear existing data
   await prisma.portfolioItem.deleteMany()
   await prisma.post.deleteMany()
+  await prisma.user.deleteMany()
+
+  // Create admin user
+  const hashedPassword = await bcrypt.hash('123456', 10)
+  await prisma.user.create({
+    data: {
+      username: 'admin',
+      password: hashedPassword,
+    },
+  })
+  console.log('Admin user created: admin / 123456')
 
   // Create mock posts
   const posts = [
