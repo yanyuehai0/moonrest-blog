@@ -13,6 +13,7 @@ interface PostCardProps {
     createdAt: Date | string
     tags?: string[]
     content?: string
+    readingTime?: number
   }
 }
 
@@ -83,9 +84,11 @@ export function PostCard({ post }: PostCardProps) {
   const techTagline = post.excerpt || '探索无限可能的技术世界'
   const { displayed: tagline, start: startTagline, reset: resetTagline } = useTypewriter(techTagline, 40, true)
 
-  // Reading time estimate (avg 200 words/min)
+  // Reading time from props (stored in DB) or calculate fallback
   const contentLength = post.content ? post.content.split(' ').length : 0
-  const readTime = Math.max(1, Math.ceil(contentLength / 200))
+  const storedReadTime = post.readingTime
+  const calculatedReadTime = Math.max(1, Math.ceil(contentLength / 200))
+  const readTime = storedReadTime || calculatedReadTime
 
   return (
     <Link href={`/posts/${post.slug}`}>

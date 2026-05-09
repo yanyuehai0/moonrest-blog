@@ -11,6 +11,8 @@ export default async function PostsPage() {
       excerpt: true,
       tags: true,
       createdAt: true,
+      content: true,
+      readingTime: true,
     },
     orderBy: { createdAt: 'desc' },
   })

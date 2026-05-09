@@ -11,6 +11,12 @@ const updatePostSchema = z.object({
   published: z.boolean().default(false),
 })
 
+function calculateReadingTime(content: string): number {
+  const wordsPerMinute = 200
+  const words = content.trim().split(/\s+/).length
+  return Math.max(1, Math.ceil(words / wordsPerMinute))
+}
+
 async function getAuthUser(request: NextRequest) {
   const token = request.cookies.get('token')?.value
   if (!token) return null
@@ -30,7 +36,10 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
 
     const post = await prisma.post.update({
       where: { id },
-      data,
+      data: {
+        ...data,
+        readingTime: calculateReadingTime(data.content),
+      },
     })
 
     return NextResponse.json(post)

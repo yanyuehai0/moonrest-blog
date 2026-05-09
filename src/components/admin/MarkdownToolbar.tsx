@@ -181,11 +181,6 @@ published: ${published}
 
       {/* Divider */}
       <div className="flex-1 min-w-[1px]" />
-
-      {/* Character count */}
-      <div className="pl-3 text-sm text-cyan-400/50 font-mono">
-        {charCount.toLocaleString()} 字符
-      </div>
     </div>
   )
 }

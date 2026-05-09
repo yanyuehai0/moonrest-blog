@@ -33,7 +33,6 @@ export function LoginForm() {
       }
 
       router.push('/admin/dashboard')
-      router.refresh()
     } catch {
       setError('网络错误')
     } finally {
