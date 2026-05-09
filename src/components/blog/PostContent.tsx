@@ -3,75 +3,138 @@
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
-import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism'
+import { oneDark } from 'react-syntax-highlighter/dist/cjs/styles/prism'
+import type { Components } from 'react-markdown'
 
 interface PostContentProps {
   content: string
 }
 
 export function PostContent({ content }: PostContentProps) {
+  const components: Components = {
+    h1: ({ children }) => (
+      <h1 className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-pink-400 bg-clip-text text-transparent mb-6 pb-3 border-b border-cyan-500/20">
+        {children}
+      </h1>
+    ),
+    h2: ({ children }) => (
+      <h2 className="text-2xl font-semibold text-cyan-400 mb-4 mt-8">
+        {children}
+      </h2>
+    ),
+    h3: ({ children }) => (
+      <h3 className="text-xl font-medium text-pink-400 mb-3 mt-6">
+        {children}
+      </h3>
+    ),
+    h4: ({ children }) => (
+      <h4 className="text-lg font-medium text-cyan-400/80 mb-2 mt-4">
+        {children}
+      </h4>
+    ),
+    p: ({ children }) => (
+      <p className="text-cyan-300/80 leading-relaxed mb-4">{children}</p>
+    ),
+    a: ({ href, children }) => (
+      <a
+        href={href}
+        className="text-pink-400 hover:text-pink-300 underline underline-offset-2 decoration-pink-400/50 hover:decoration-pink-300 transition-colors"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {children}
+      </a>
+    ),
+    ul: ({ children }) => (
+      <ul className="list-disc list-inside text-cyan-300/80 mb-4 space-y-1">
+        {children}
+      </ul>
+    ),
+    ol: ({ children }) => (
+      <ol className="list-decimal list-inside text-cyan-300/80 mb-4 space-y-1">
+        {children}
+      </ol>
+    ),
+    li: ({ children }) => {
+      return <li className="text-cyan-300/80 mb-1">{children}</li>
+    },
+    blockquote: ({ children }) => (
+      <blockquote className="border-l-4 border-cyan-500 pl-4 py-2 my-4 bg-cyan-500/5 text-cyan-300/70 italic rounded-r-lg">
+        {children}
+      </blockquote>
+    ),
+    code: ({ className, children, ...props }) => {
+      const match = /language-(\w+)/.exec(className || '')
+      const inline = !match
+
+      if (inline) {
+        return (
+          <code className="bg-cyan-500/10 text-cyan-300 px-1.5 py-0.5 rounded text-sm font-mono" {...props}>
+            {children}
+          </code>
+        )
+      }
+
+      return (
+        <div className="my-4 rounded-lg overflow-hidden border border-cyan-500/20">
+          <div className="bg-gray-900/80 px-4 py-1 text-xs text-cyan-400/50 border-b border-cyan-500/20 font-mono">
+            {match?.[1] || 'code'}
+          </div>
+          <SyntaxHighlighter
+            style={oneDark}
+            language={match?.[1] || 'text'}
+            PreTag="div"
+            customStyle={{
+              margin: 0,
+              padding: '1rem',
+              background: 'transparent',
+              fontSize: '0.875rem',
+            }}
+          >
+            {String(children).replace(/\n$/, '')}
+          </SyntaxHighlighter>
+        </div>
+      )
+    },
+    pre: ({ children }) => <>{children}</>,
+    table: ({ children }) => (
+      <div className="overflow-x-auto my-4">
+        <table className="w-full border-collapse border border-cyan-500/30 rounded-lg overflow-hidden">
+          {children}
+        </table>
+      </div>
+    ),
+    thead: ({ children }) => (
+      <thead className="bg-cyan-500/10">{children}</thead>
+    ),
+    th: ({ children }) => (
+      <th className="border border-cyan-500/30 px-4 py-2 text-left text-cyan-400 font-medium">{children}</th>
+    ),
+    td: ({ children }) => (
+      <td className="border border-cyan-500/30 px-4 py-2 text-gray-300">{children}</td>
+    ),
+    tr: ({ children }) => (
+      <tr className="even:bg-white/5 odd:bg-transparent">{children}</tr>
+    ),
+    hr: () => (
+      <hr className="border-cyan-500/20 my-6" />
+    ),
+    img: ({ src, alt }) => (
+      <img src={src} alt={alt} className="max-w-full h-auto rounded-lg my-4" />
+    ),
+    del: ({ children }) => (
+      <del className="text-cyan-500/50 line-through">{children}</del>
+    ),
+  }
+
   return (
-    <ReactMarkdown
-      className="prose prose-slate dark:prose-invert max-w-none prose-headings:bg-gradient-to-r prose-headings:from-cyan-400 prose-headings:to-pink-500 prose-headings:bg-clip-text prose-headings:text-transparent prose-code:text-cyan-400 prose-code:bg-white/10 prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-a:text-cyan-400 prose-a:no-underline hover:prose-a:underline prose-blockquote:border-l-cyan-500 prose-blockquote:bg-white/5 prose-blockquote:py-1 prose-blockquote:px-4 prose-blockquote:rounded-r prose-li:text-cyan-300/80"
-      remarkPlugins={[remarkGfm]}
-      components={{
-        code({ node, className, children, ...props }) {
-          const match = /language-(\w+)/.exec(className || '')
-          const isInline = !match && !className
-
-          if (isInline) {
-            return (
-              <code className="bg-white/10 px-1.5 py-0.5 rounded text-sm text-cyan-400 font-mono" {...props}>
-                {children}
-              </code>
-            )
-          }
-
-          return (
-            <SyntaxHighlighter
-              style={vscDarkPlus}
-              language={match ? match[1] : 'text'}
-              PreTag="div"
-              className="rounded-lg !bg-[#1a1a2e] border border-white/10"
-            >
-              {String(children).replace(/\n$/, '')}
-            </SyntaxHighlighter>
-          )
-        },
-        pre({ children }) {
-          return <pre className="not-prose rounded-lg overflow-auto my-6 bg-[#1a1a2e] border border-white/10 p-4">{children}</pre>
-        },
-        h1({ children }) {
-          return <h1 className="text-2xl md:text-3xl font-bold mb-4 mt-8 first:mt-0">{children}</h1>
-        },
-        h2({ children }) {
-          return <h2 className="text-xl md:text-2xl font-bold mb-3 mt-8">{children}</h2>
-        },
-        h3({ children }) {
-          return <h3 className="text-lg md:text-xl font-semibold mb-2 mt-6">{children}</h3>
-        },
-        p({ children }) {
-          return <p className="text-cyan-300/80 leading-relaxed mb-4">{children}</p>
-        },
-        a({ children, href }) {
-          return (
-            <a href={href} className="text-cyan-400 hover:text-cyan-300 hover:underline transition-colors duration-200" target="_blank" rel="noopener noreferrer">
-              {children}
-            </a>
-          )
-        },
-        ul({ children }) {
-          return <ul className="list-disc list-inside space-y-2 mb-4 text-cyan-300/80">{children}</ul>
-        },
-        ol({ children }) {
-          return <ol className="list-decimal list-inside space-y-2 mb-4 text-cyan-300/80">{children}</ol>
-        },
-        blockquote({ children }) {
-          return <blockquote className="border-l-4 border-cyan-500 bg-white/5 py-3 px-4 rounded-r-lg my-4 italic text-cyan-300/70">{children}</blockquote>
-        },
-      }}
-    >
-      {content}
-    </ReactMarkdown>
+    <div className="prose prose-invert max-w-none">
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={components}
+      >
+        {content}
+      </ReactMarkdown>
+    </div>
   )
 }

@@ -12,6 +12,7 @@ interface Post {
   excerpt: string | null
   tags: string[]
   createdAt: Date
+  lastReadAt?: Date | null
 }
 
 interface PostsClientProps {

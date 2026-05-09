@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
+import { formatRelativeTime } from '@/utils/date'
 
 interface PostCardProps {
   post: {
@@ -13,7 +14,7 @@ interface PostCardProps {
     createdAt: Date | string
     tags?: string[]
     content?: string
-    readingTime?: number
+    lastReadAt?: Date | string | null
   }
 }
 
@@ -21,7 +22,7 @@ function useTypewriter(text: string, speed: number = 30, startOnHover: boolean =
   const [displayed, setDisplayed] = useState('')
   const [isTyping, setIsTyping] = useState(false)
   const indexRef = useRef(0)
-  const intervalRef = useRef<NodeJS.Timeout>()
+  const intervalRef = useRef<NodeJS.Timeout | undefined>(undefined)
 
   useEffect(() => {
     if (!text) return
@@ -84,12 +85,6 @@ export function PostCard({ post }: PostCardProps) {
   const techTagline = post.excerpt || '探索无限可能的技术世界'
   const { displayed: tagline, start: startTagline, reset: resetTagline } = useTypewriter(techTagline, 40, true)
 
-  // Reading time from props (stored in DB) or calculate fallback
-  const contentLength = post.content ? post.content.split(' ').length : 0
-  const storedReadTime = post.readingTime
-  const calculatedReadTime = Math.max(1, Math.ceil(contentLength / 200))
-  const readTime = storedReadTime || calculatedReadTime
-
   return (
     <Link href={`/posts/${post.slug}`}>
       <div
@@ -115,8 +110,12 @@ export function PostCard({ post }: PostCardProps) {
             </CardTitle>
             <div className="flex items-center gap-3 text-xs">
               <CardDescription className="text-pink-400/50">{formattedDate}</CardDescription>
-              <span className="text-cyan-400/30">|</span>
-              <span className="text-cyan-400/50">{readTime} 分钟阅读</span>
+              {post.lastReadAt && (
+                <>
+                  <span className="text-cyan-400/30">|</span>
+                  <span className="text-cyan-400/50">{formatRelativeTime(post.lastReadAt)}</span>
+                </>
+              )}
             </div>
           </CardHeader>
 

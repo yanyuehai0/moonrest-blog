@@ -5,9 +5,6 @@ import remarkGfm from 'remark-gfm'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { oneDark } from 'react-syntax-highlighter/dist/cjs/styles/prism'
 import type { Components } from 'react-markdown'
-import type { Element } from 'hast'
-import type { visit } from 'unist-util-visit'
-import { visit as visitUtil } from 'unist-util-visit'
 
 interface MarkdownPreviewProps {
   content: string
@@ -31,12 +28,12 @@ export function MarkdownPreview({ content }: MarkdownPreviewProps) {
       </h1>
     ),
     h2: ({ children }) => (
-      <h2 className="text-2xl font-semibold text-white mb-4 mt-8">
+      <h2 className="text-2xl font-semibold text-cyan-400 mb-4 mt-8">
         {children}
       </h2>
     ),
     h3: ({ children }) => (
-      <h3 className="text-xl font-medium text-cyan-400 mb-3 mt-6">
+      <h3 className="text-xl font-medium text-pink-400 mb-3 mt-6">
         {children}
       </h3>
     ),
@@ -46,12 +43,12 @@ export function MarkdownPreview({ content }: MarkdownPreviewProps) {
       </h4>
     ),
     p: ({ children }) => (
-      <p className="text-gray-300 leading-relaxed mb-4">{children}</p>
+      <p className="text-cyan-300/80 leading-relaxed mb-4">{children}</p>
     ),
     a: ({ href, children }) => (
       <a
         href={href}
-        className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2 decoration-cyan-400/50 hover:decoration-cyan-300 transition-colors"
+        className="text-pink-400 hover:text-pink-300 underline underline-offset-2 decoration-pink-400/50 hover:decoration-pink-300 transition-colors"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -59,28 +56,20 @@ export function MarkdownPreview({ content }: MarkdownPreviewProps) {
       </a>
     ),
     ul: ({ children }) => (
-      <ul className="list-disc list-inside text-gray-300 mb-4 space-y-1">
+      <ul className="list-disc list-inside text-cyan-300/80 mb-4 space-y-1">
         {children}
       </ul>
     ),
     ol: ({ children }) => (
-      <ol className="list-decimal list-inside text-gray-300 mb-4 space-y-1">
+      <ol className="list-decimal list-inside text-cyan-300/80 mb-4 space-y-1">
         {children}
       </ol>
     ),
-    li: ({ children, ...props }) => {
-      const pEl = props as Element & { children?: Element[] }
-      if (pEl.children?.[0]?.tagName === 'input') {
-        return (
-          <li className="flex items-center gap-2 text-gray-300 mb-1">
-            <span className="ml-5">{children}</span>
-          </li>
-        )
-      }
-      return <li className="text-gray-300 mb-1">{children}</li>
+    li: ({ children }) => {
+      return <li className="text-cyan-300/80 mb-1">{children}</li>
     },
     blockquote: ({ children }) => (
-      <blockquote className="border-l-4 border-pink-500 pl-4 py-2 my-4 bg-pink-500/5 text-gray-400 italic rounded-r-lg">
+      <blockquote className="border-l-4 border-cyan-500 pl-4 py-2 my-4 bg-cyan-500/5 text-cyan-300/70 italic rounded-r-lg">
         {children}
       </blockquote>
     ),
@@ -144,7 +133,7 @@ export function MarkdownPreview({ content }: MarkdownPreviewProps) {
       <img src={src} alt={alt} className="max-w-full h-auto rounded-lg my-4" />
     ),
     del: ({ children }) => (
-      <del className="text-gray-500 line-through">{children}</del>
+      <del className="text-cyan-500/50 line-through">{children}</del>
     ),
   }
 
