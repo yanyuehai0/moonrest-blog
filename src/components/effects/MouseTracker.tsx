@@ -16,7 +16,7 @@ export function MouseTracker() {
   const trailRef = useRef<TrailDot[]>([])
   const mouseRef = useRef({ x: -100, y: -100, visible: false })
   const modeRef = useRef<CursorMode>('default')
-  const animationRef = useRef<number>()
+  const animationRef = useRef<number | undefined>(undefined)
 
   const handleMouseMove = useCallback((e: MouseEvent) => {
     mouseRef.current = { x: e.clientX, y: e.clientY, visible: true }

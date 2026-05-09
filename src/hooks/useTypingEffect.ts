@@ -16,6 +16,8 @@ export function useTypingEffect(
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
 
   useEffect(() => {
+  console.log('run 我来了');
+  
     setMounted(true)
     return () => {
       if (timeoutRef.current) {
