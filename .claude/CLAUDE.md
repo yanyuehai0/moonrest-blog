@@ -73,3 +73,7 @@ Rules:
 - Imperative mood ("添加" not "添加了")
 - No period at end
 - Body when why is unclear
+
+## 7. Debug Records
+
+Record issues and solutions in `docs/debug/README.md`. Read template from `docs/debug/template.md` before writing.
