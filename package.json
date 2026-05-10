@@ -10,7 +10,12 @@
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
-    "create-admin": "npx tsx scripts/create-admin.ts"
+    "create-admin": "npx tsx scripts/create-admin.ts",
+    "docker:build": "docker build -t moonrest-blog .",
+    "docker:run": "docker run -d --name moonrest-blog -p 3000:3000 moonrest-blog",
+    "docker:stop": "docker rm -f moonrest-blog",
+    "docker:restart": "npm run docker:stop && npm run docker:run",
+    "docker:logs": "docker logs -f moonrest-blog"
   },
   "dependencies": {
     "@libsql/client": "^0.17.3",

@@ -1,0 +1,12 @@
+onlyBuiltDependencies:
+  - "@prisma/engines"
+  - "@scarf/scarf"
+  - "@tree-sitter-grammars/tree-sitter-yaml"
+  - "better-sqlite3"
+  - "core-js-pure"
+  - "esbuild"
+  - "prisma"
+  - "sharp"
+  - "tree-sitter-json"
+  - "tree-sitter"
+  - "unrs-resolver"
