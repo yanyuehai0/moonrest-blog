@@ -8,11 +8,7 @@ const globalForPrisma = globalThis as unknown as {
 };
 
 function createPrismaClient() {
-  const dbPath = path
-    .join(process.cwd(), env.DATABASE_URL ?? "./prisma/dev.db")
-    .replace(/\\/g, "/");
-
-  const dbUrl = `file:///${dbPath}`;
+  const dbUrl = `file:///${path.resolve(env.DATABASE_URL ?? "./prisma/dev.db").replace(/\\/g, "/")}`;
   console.log("[Prisma] Database URL:", dbUrl);
 
   const adapter = new PrismaLibSql({ url: dbUrl });

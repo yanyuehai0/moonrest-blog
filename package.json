@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 8888",
+    "dev": "npm run db:startup && next dev -p 8888",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -15,7 +15,10 @@
     "docker:run": "docker run -d --name moonrest-blog -p 3000:3000 moonrest-blog",
     "docker:stop": "docker rm -f moonrest-blog",
     "docker:restart": "npm run docker:stop && npm run docker:run",
-    "docker:logs": "docker logs -f moonrest-blog"
+    "docker:logs": "docker logs -f moonrest-blog",
+    "db:seed": "npx tsx scripts/seed.ts",
+    "db:reset": "npx tsx scripts/reset.ts",
+    "db:startup": "npx tsx scripts/startup.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.17.3",
